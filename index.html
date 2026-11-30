@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajeer HRS Permit</title>
+    <!-- Google Fonts for clean typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+            background-color: #f4f6f9;
+            color: #111827;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Mobile Container to keep desktop view neat while full-width on mobile */
+        .app-wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #f4f6f9;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Top Navigation Header */
+        .top-header {
+            background-color: #ffffff;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eef0f4;
+        }
+
+        .top-header .logo-ajeer {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        }
+
+        .lang-icon {
+            width: 16px;
+            height: 16px;
+            color: #002060;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            padding: 24px 16px 32px;
+        }
+
+        .page-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        /* Information Cards */
+        .info-card {
+            background-color: #ffffff;
+            border: 1px solid #e5e9f0;
+            border-radius: 16px;
+            padding: 22px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.02);
+        }
+
+        .card-heading {
+            font-size: 16.5px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 18px;
+        }
+
+        .field-group {
+            margin-bottom: 18px;
+        }
+
+        .field-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            color: #8c95a6;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .field-value {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #1e293b;
+            word-break: break-word;
+        }
+
+        .arabic-text {
+            font-family: 'Cairo', sans-serif;
+            font-size: 15.5px;
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Active Status Badge */
+        .status-badge {
+            display: inline-block;
+            background-color: #00802b;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 6px;
+            margin-top: 2px;
+        }
+
+        /* Copy Page Link Button */
+        .copy-btn {
+            width: 100%;
+            background-color: #00237d;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s ease;
+        }
+
+        .copy-btn:active {
+            background-color: #001858;
+        }
+
+        .copy-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            background-color: #ffffff;
+            padding: 36px 20px 85px;
+            text-align: center;
+            border-top: 1px solid #eef0f4;
+        }
+
+        .footer-ajeer-logo {
+            height: 44px;
+            width: auto;
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #475569;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: #00237d;
+        }
+
+        .copyright-text {
+            font-family: 'Cairo', sans-serif;
+            font-size: 12.5px;
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+        .footer-english-switch {
+            display: inline-block;
+            margin-bottom: 34px;
+            cursor: pointer;
+        }
+
+        .footer-english-switch img {
+            height: 24px;
+            width: auto;
+        }
+
+        /* Bottom Partner Logos */
+        .partner-logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px;
+            gap: 16px;
+        }
+
+        .partner-logos img.hr-logo {
+            height: 44px;
+            width: auto;
+            max-width: 52%;
+            object-fit: contain;
+        }
+
+        .partner-logos img.takamol-logo {
+            height: 36px;
+            width: auto;
+            max-width: 42%;
+            object-fit: contain;
+        }
+
+        /* Fixed Floating Help Button at Bottom Left */
+        .floating-help-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 12px rgba(0, 18, 70, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-help-btn img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- Top Header -->
+        <header class="top-header">
+            <img src="ajeer-logo.png" alt="Ajeer Logo" class="logo-ajeer">
+            <button class="lang-btn" type="button">
+                <!-- Translate / Language Icon -->
+                <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 8l6 6"></path>
+                    <path d="M4 14l6-6 2-3"></path>
+                    <path d="M2 5h12"></path>
+                    <path d="M7 2h1"></path>
+                    <path d="M22 22l-5-10-5 10"></path>
+                    <path d="M14 18h6"></path>
+                </svg>
+                <span>عربي</span>
+            </button>
+        </header>
+
+        <!-- Main Body Content -->
+        <main class="main-content">
+            <h1 class="page-title">Ajeer HRS Permit</h1>
+
+            <!-- Card 1: Permit Information -->
+            <section class="info-card">
+                <h2 class="card-heading">Permit Information</h2>
+                
+                <div class="field-group">
+                    <span class="field-label">Employee Name:</span>
+                    <div class="field-value">MD SUMON AHOMED</div>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">Permit Status:</span>
+                    <span class="status-badge">Active</span>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">Permit Start Date:</span>
+                    <div class="field-value">25-11-2026</div>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">Permit End Date:</span>
+                    <div class="field-value">24-05-2027</div>
+                </div>
+            </section>
+
+            <!-- Card 2: Beneficiary Facility -->
+            <section class="info-card">
+                <h2 class="card-heading">Beneficiary Facility</h2>
+                
+                <div class="field-group">
+                    <span class="field-label">Facility Name:</span>
+                    <div class="arabic-text">تقنيات حسن عبد الجليل التريكي</div>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">Facility Number:</span>
+                    <div class="field-value">16-1-197548</div>
+                </div>
+            </section>
+
+            <!-- Card 3: Recruitment Company -->
+            <section class="info-card">
+                <h2 class="card-heading">Recruitment Company</h2>
+                
+                <div class="field-group">
+                    <span class="field-label">Company Name:</span>
+                    <div class="arabic-text">مؤسسة مصدر فخر</div>
+                </div>
+
+                <div class="field-group">
+                    <span class="field-label">Company Number:</span>
+                    <div class="field-value">7051483035</div>
+                </div>
+            </section>
+
+            <!-- Copy Page Link Button -->
+            <button class="copy-btn" id="copyLinkBtn" onclick="copyCurrentUrl()">
+                <span id="copyBtnText">Copy Page Link</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+            </button>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="footer-section">
+            <img src="ajeer-logo.png" alt="Ajeer Logo" class="footer-ajeer-logo">
+
+            <ul class="footer-links">
+                <li><a href="#">سياسات الخصوصية</a></li>
+                <li><a href="#">الشروط والأحكام</a></li>
+                <li><a href="#">عن التطبيق</a></li>
+                <li><a href="#">الخدمات</a></li>
+                <li><a href="#">تنبؤ</a></li>
+                <li><a href="#">مؤشر سوق العمل</a></li>
+                <li><a href="#">سياسات العمل</a></li>
+                <li><a href="#">المعرفة</a></li>
+            </ul>
+
+            <p class="copyright-text">١٤٤٨هـ / أحد حلول الموارد البشرية</p>
+
+            <div class="footer-english-switch">
+                <img src="english-logo.png" alt="English">
+            </div>
+
+            <div class="partner-logos">
+                <img src="human-resource-logo.png" alt="الموارد البشرية والتنمية الاجتماعية" class="hr-logo">
+                <img src="takamol-logo.png" alt="Takamol" class="takamol-logo">
+            </div>
+        </footer>
+    </div>
+
+    <!-- Fixed Bottom-Left Circular Button (Stays fixed while scrolling) -->
+    <button class="floating-help-btn" type="button" aria-label="Help">
+        <img src="button-logo.png" alt="Help">
+    </button>
+
+    <script>
+        function copyCurrentUrl() {
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                const btnText = document.getElementById('copyBtnText');
+                const originalText = btnText.innerText;
+                btnText.innerText = 'Link Copied!';
+                setTimeout(() => {
+                    btnText.innerText = originalText;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
